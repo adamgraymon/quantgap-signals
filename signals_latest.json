@@ -1,11 +1,11 @@
 {
   "integrity": {
-    "sha256": "622e2879e71198155c71406ac145c60376a2b42c46c3078328aeee8613f3fcca",
+    "sha256": "0c09f0f54176b7e9a31222a041a170715bac3b64ca128488688a2b1cee9f00db",
     "algorithm": "SHA-256 (Canonical JSON)"
   },
   "telemetry": {
     "schema_version": "quantgap-physical-v1.0",
-    "generated_at_utc": "2026-12-02T15:05:49.654399+00:00",
+    "generated_at_utc": "2026-12-02T17:48:32.634972+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
     "physical_energy_and_tankers": {
@@ -65,12 +65,10 @@
     },
     "crypto_cash_and_carry_arbitrage": {
       "binance_btc": {
-        "mark_price": 59419.31,
-        "funding_8h_pct": 0.01,
-        "annualized_apr_pct": 10.95
+        "error": "HTTP Error 451: "
       },
       "hyperliquid_btc": {
-        "mark_price": 59424.0,
+        "mark_price": 59527.0,
         "funding_1h_pct": 0.00125,
         "annualized_apr_pct": 10.95
       }
