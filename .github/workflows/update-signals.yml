@@ -1,0 +1,39 @@
+name: Update QuantGap Physical & Arbitrage Signals (100% Public Domain)
+
+on:
+  schedule:
+    # Miercoles 15:40 UTC (10:40 AM EST - 10 min despues del reporte EIA) y diario al cierre 21:30 UTC
+    - cron: '40 15 * * 3'
+    - cron: '30 21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-signals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install lightweight dependencies
+        run: |
+          pip install --no-cache-dir pandas numpy xlrd
+
+      - name: Run 100% Legal Public-Domain Signal Pipeline
+        run: |
+          python build_legal_signals.py
+
+      - name: Commit updated verifiable SHA-256 JSON snapshot
+        run: |
+          git config user.name "quantgap-bot[bot]"
+          git config user.email "quantgap-bot@users.noreply.github.com"
+          git add signals_latest.json
+          git diff --staged --quiet || git commit -m "data(signals): refresh verified EIA + SEC + Crypto snapshot"
+          git push

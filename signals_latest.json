@@ -1,0 +1,139 @@
+{
+  "integrity": {
+    "sha256": "622e2879e71198155c71406ac145c60376a2b42c46c3078328aeee8613f3fcca",
+    "algorithm": "SHA-256 (Canonical JSON)"
+  },
+  "telemetry": {
+    "schema_version": "quantgap-physical-v1.0",
+    "generated_at_utc": "2026-12-02T15:05:49.654399+00:00",
+    "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
+    "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
+    "physical_energy_and_tankers": {
+      "eia_report_date": "2026-11-20",
+      "cushing_ok_stocks_mmbbl": 25.61,
+      "cushing_utilization_pct": 32.8,
+      "cushing_estimated_roof_shadow_pct": 67.2,
+      "cushing_flow_4w_mmbbl": -1.36,
+      "cushing_flow_13w_mmbbl": 3.19,
+      "gulf_padd3_flow_4w_mmbbl": 6.91,
+      "tanker_vlcc_arrivals_4w_mmbpd": 6.22,
+      "tanker_vlcc_departures_4w_mmbpd": 3.72,
+      "natgas_underground_storage_bcf": 3858,
+      "natgas_vs_5y_mean_bcf": 1022
+    },
+    "physical_consumer_and_aviation": {
+      "us_retail_gasoline_usd_gal": 3.65,
+      "us_retail_gasoline_chg_13w_usd": -0.557,
+      "retail_pocket_relief_active": true,
+      "jet_fuel_price_chg_13w_pct": -5.46,
+      "jet_fuel_flight_demand_yoy_pct": 5.18,
+      "aviation_tailwind_active": false
+    },
+    "verified_statistical_arbitrage_gaps": {
+      "brent_vs_wti_spread": {
+        "reproducible_eia_15y_backtest": {
+          "period": "2011-03-30..2026-11-24",
+          "total_trades": 96,
+          "win_rate_pct": 82.3,
+          "profit_factor": 5.65,
+          "avg_hold_trading_days": 16.7,
+          "reproduce_cmd": "python verify_15y_backtest.py"
+        },
+        "as_of_date": "2026-11-24",
+        "price_a": 91.8,
+        "price_b": 82.24,
+        "raw_spread": 9.56,
+        "zscore_60d": -0.364,
+        "regime": "NEUTRAL"
+      },
+      "rbob_gasoline_vs_wti_crack": {
+        "reproducible_eia_15y_backtest": {
+          "period": "2011-03-30..2026-11-24",
+          "total_trades": 85,
+          "win_rate_pct": 81.2,
+          "profit_factor": 5.86,
+          "avg_hold_trading_days": 19.9,
+          "reproduce_cmd": "python verify_15y_backtest.py"
+        },
+        "as_of_date": "2026-11-24",
+        "price_a": 93.954,
+        "price_b": 82.24,
+        "raw_spread": 11.714,
+        "zscore_60d": -0.907,
+        "regime": "NEUTRAL"
+      }
+    },
+    "crypto_cash_and_carry_arbitrage": {
+      "binance_btc": {
+        "mark_price": 59419.31,
+        "funding_8h_pct": 0.01,
+        "annualized_apr_pct": 10.95
+      },
+      "hyperliquid_btc": {
+        "mark_price": 59424.0,
+        "funding_1h_pct": 0.00125,
+        "annualized_apr_pct": 10.95
+      }
+    },
+    "sec_edgar_form4_pulse_14d": [
+      {
+        "ticker": "PLTR",
+        "cik": "0001321655",
+        "entity": "Palantir Technologies Inc.",
+        "form4_count_14d": 8,
+        "open_market_buys_usd_14d": 122253519.34,
+        "open_market_sells_usd_14d": 146700100.91,
+        "signal": "MIXED_WHALE_BUY_AND_EXEC_SELL",
+        "notable_buys": [
+          {
+            "filing_date": "2026-11-24",
+            "owner": "THIEL PETER",
+            "role": "Director",
+            "usd": 122253519.34,
+            "shares": 850100
+          }
+        ]
+      },
+      {
+        "ticker": "NVDA",
+        "cik": "0001045810",
+        "entity": "NVIDIA CORP",
+        "form4_count_14d": 1,
+        "open_market_buys_usd_14d": 0.0,
+        "open_market_sells_usd_14d": 4542781.49,
+        "signal": "INSIDER_SELLING_ONLY",
+        "notable_buys": []
+      },
+      {
+        "ticker": "LMT",
+        "cik": "0000936468",
+        "entity": "LOCKHEED MARTIN CORP",
+        "form4_count_14d": 0,
+        "open_market_buys_usd_14d": 0.0,
+        "open_market_sells_usd_14d": 0.0,
+        "signal": "NEUTRAL",
+        "notable_buys": []
+      },
+      {
+        "ticker": "WMT",
+        "cik": "0000104169",
+        "entity": "Walmart Inc.",
+        "form4_count_14d": 5,
+        "open_market_buys_usd_14d": 0.0,
+        "open_market_sells_usd_14d": 9846883.75,
+        "signal": "INSIDER_SELLING_ONLY",
+        "notable_buys": []
+      },
+      {
+        "ticker": "COST",
+        "cik": "0000909832",
+        "entity": "COSTCO WHOLESALE CORP /NEW",
+        "form4_count_14d": 0,
+        "open_market_buys_usd_14d": 0.0,
+        "open_market_sells_usd_14d": 0.0,
+        "signal": "NEUTRAL",
+        "notable_buys": []
+      }
+    ]
+  }
+}

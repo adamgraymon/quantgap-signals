@@ -1,0 +1,13 @@
+# Private personal research scripts & owner keys (NEVER publish to commercial public repo)
+personal_research/
+.quantgap_owner_key.txt
+.env*
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
+.DS_Store
