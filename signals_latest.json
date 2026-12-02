@@ -1,23 +1,23 @@
 {
   "integrity": {
-    "sha256": "0c09f0f54176b7e9a31222a041a170715bac3b64ca128488688a2b1cee9f00db",
+    "sha256": "29dfdb046d3ea28a5a6cc22de9c9f40567b4b57180992685f1ebdd952b0e22ee",
     "algorithm": "SHA-256 (Canonical JSON)"
   },
   "telemetry": {
     "schema_version": "quantgap-physical-v1.0",
-    "generated_at_utc": "2026-12-02T17:48:32.634972+00:00",
+    "generated_at_utc": "2026-12-02T23:19:02.385829+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
     "physical_energy_and_tankers": {
-      "eia_report_date": "2026-11-20",
-      "cushing_ok_stocks_mmbbl": 25.61,
-      "cushing_utilization_pct": 32.8,
-      "cushing_estimated_roof_shadow_pct": 67.2,
-      "cushing_flow_4w_mmbbl": -1.36,
-      "cushing_flow_13w_mmbbl": 3.19,
-      "gulf_padd3_flow_4w_mmbbl": 6.91,
-      "tanker_vlcc_arrivals_4w_mmbpd": 6.22,
-      "tanker_vlcc_departures_4w_mmbpd": 3.72,
+      "eia_report_date": "2026-11-27",
+      "cushing_ok_stocks_mmbbl": 25.02,
+      "cushing_utilization_pct": 32.1,
+      "cushing_estimated_roof_shadow_pct": 67.9,
+      "cushing_flow_4w_mmbbl": -2.23,
+      "cushing_flow_13w_mmbbl": 2.52,
+      "gulf_padd3_flow_4w_mmbbl": 10.67,
+      "tanker_vlcc_arrivals_4w_mmbpd": 6.06,
+      "tanker_vlcc_departures_4w_mmbpd": 3.73,
       "natgas_underground_storage_bcf": 3858,
       "natgas_vs_5y_mean_bcf": 1022
     },
@@ -25,41 +25,41 @@
       "us_retail_gasoline_usd_gal": 3.65,
       "us_retail_gasoline_chg_13w_usd": -0.557,
       "retail_pocket_relief_active": true,
-      "jet_fuel_price_chg_13w_pct": -5.46,
-      "jet_fuel_flight_demand_yoy_pct": 5.18,
+      "jet_fuel_price_chg_13w_pct": -8.32,
+      "jet_fuel_flight_demand_yoy_pct": 0.54,
       "aviation_tailwind_active": false
     },
     "verified_statistical_arbitrage_gaps": {
       "brent_vs_wti_spread": {
         "reproducible_eia_15y_backtest": {
-          "period": "2011-03-30..2026-11-24",
+          "period": "2011-03-30..2026-12-01",
           "total_trades": 96,
           "win_rate_pct": 82.3,
           "profit_factor": 5.65,
           "avg_hold_trading_days": 16.7,
           "reproduce_cmd": "python verify_15y_backtest.py"
         },
-        "as_of_date": "2026-11-24",
-        "price_a": 91.8,
-        "price_b": 82.24,
-        "raw_spread": 9.56,
-        "zscore_60d": -0.364,
+        "as_of_date": "2026-12-01",
+        "price_a": 98.28,
+        "price_b": 86.72,
+        "raw_spread": 11.56,
+        "zscore_60d": -0.261,
         "regime": "NEUTRAL"
       },
       "rbob_gasoline_vs_wti_crack": {
         "reproducible_eia_15y_backtest": {
-          "period": "2011-03-30..2026-11-24",
+          "period": "2011-03-30..2026-12-01",
           "total_trades": 85,
           "win_rate_pct": 81.2,
-          "profit_factor": 5.86,
+          "profit_factor": 5.8,
           "avg_hold_trading_days": 19.9,
           "reproduce_cmd": "python verify_15y_backtest.py"
         },
-        "as_of_date": "2026-11-24",
-        "price_a": 93.954,
-        "price_b": 82.24,
-        "raw_spread": 11.714,
-        "zscore_60d": -0.907,
+        "as_of_date": "2026-12-01",
+        "price_a": 98.574,
+        "price_b": 86.72,
+        "raw_spread": 11.854,
+        "zscore_60d": -0.817,
         "regime": "NEUTRAL"
       }
     },
@@ -68,9 +68,9 @@
         "error": "HTTP Error 451: "
       },
       "hyperliquid_btc": {
-        "mark_price": 59527.0,
-        "funding_1h_pct": 0.00125,
-        "annualized_apr_pct": 10.95
+        "mark_price": 59019.0,
+        "funding_1h_pct": 0.00123,
+        "annualized_apr_pct": 10.79
       }
     },
     "sec_edgar_form4_pulse_14d": [
