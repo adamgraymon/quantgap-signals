@@ -1,6 +1,7 @@
-# Private personal research scripts & owner keys (NEVER publish to commercial public repo)
+# Private personal research scripts, full paid snapshots & owner keys (NEVER publish to public repo)
 personal_research/
 .quantgap_owner_key.txt
+signals_private_full.json
 .env*
 
 # Python caches & virtualenvs

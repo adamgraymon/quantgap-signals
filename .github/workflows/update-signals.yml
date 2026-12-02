@@ -26,14 +26,17 @@ jobs:
         run: |
           pip install --no-cache-dir pandas numpy xlrd
 
-      - name: Run 100% Legal Public-Domain Signal Pipeline
+      - name: Run 100% Legal Public-Domain Signal Pipeline & Push Private Vault
+        env:
+          QUANTGAP_OWNER_KEY: ${{ secrets.QUANTGAP_OWNER_KEY }}
+          PROOFMARKET_VAULT_INGEST_URL: https://proofmarket-z9dq.onrender.com/api/quantgap/vault-ingest
         run: |
           python build_legal_signals.py
 
-      - name: Commit updated verifiable SHA-256 JSON snapshot
+      - name: Commit redacted public teaser snapshot only (zero paid data in GitHub)
         run: |
           git config user.name "quantgap-bot[bot]"
           git config user.email "quantgap-bot@users.noreply.github.com"
           git add signals_latest.json
-          git diff --staged --quiet || git commit -m "data(signals): refresh verified EIA + SEC + Crypto snapshot"
+          git diff --staged --quiet || git commit -m "data(teaser): refresh redacted public teaser (full payload sealed in AES-256-GCM x402 vault)"
           git push

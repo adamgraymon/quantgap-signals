@@ -337,14 +337,101 @@ def main():
     }
 
     out_dir = os.path.dirname(os.path.abspath(__file__))
-    out_path = os.path.join(out_dir, "signals_latest.json")
-    with open(out_path, "w", encoding="utf-8") as f:
+
+    # 1. Save FULL unredacted payload strictly locally (gitignored) & push to encrypted ProofMarket Redis vault
+    private_path = os.path.join(out_dir, "signals_private_full.json")
+    with open(private_path, "w", encoding="utf-8") as f:
         json.dump(output_doc, f, indent=2)
 
-    print(f"\nOK! Snapshot legal determinista generado en: {out_path}")
-    print(f"SHA-256 Digest: {digest}")
-    print(f"Tamaño: {os.path.getsize(out_path):,} bytes")
-    print(json.dumps(output_doc, indent=2)[:1500])
+    owner_key = os.environ.get("QUANTGAP_OWNER_KEY", "").strip()
+    ingest_url = os.environ.get(
+        "PROOFMARKET_VAULT_INGEST_URL",
+        "https://proofmarket-z9dq.onrender.com/api/quantgap/vault-ingest"
+    ).strip()
+    if owner_key and ingest_url:
+        try:
+            body = json.dumps(output_doc).encode("utf-8")
+            req = urllib.request.Request(
+                ingest_url,
+                data=body,
+                method="POST",
+                headers={
+                    "Content-Type": "application/json",
+                    "x-store-owner-key": owner_key,
+                    "User-Agent": USER_AGENT_WEB,
+                },
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                print("Encrypted Vault Ingest:", resp.status, resp.read().decode("utf-8", errors="ignore"))
+        except Exception as e:
+            print(f"[WARN] Encrypted vault ingest failed (will retry next run): {e}")
+
+    # 2. Write STRICTLY REDACTED public teaser to signals_latest.json (zero paid secrets in public GitHub)
+    redacted_payload = {
+        "schema_version": payload["schema_version"],
+        "generated_at_utc": payload["generated_at_utc"],
+        "data_licensing": payload["data_licensing"],
+        "disclaimer": payload["disclaimer"],
+        "access_notice": "FULL_UNREDACTED_SNAPSHOT_SEALED_IN_PROOFMARKET_AES256_VAULT — Unlock via Base Mainnet x402 USDC ($0.05 1-Gap | $0.15 5-Gap Key | $0.30 25-Gap 24h Key) at https://proofmarket-z9dq.onrender.com/@quantgap",
+        "physical_energy_and_tankers": {
+            "eia_report_date": payload["physical_energy_and_tankers"]["eia_report_date"],
+            "cushing_utilization_pct": payload["physical_energy_and_tankers"]["cushing_utilization_pct"],
+            "cushing_estimated_roof_shadow_pct": payload["physical_energy_and_tankers"]["cushing_estimated_roof_shadow_pct"],
+            "vlcc_tankers_padd3_natgas_and_exact_barrels": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC",
+        },
+        "physical_consumer_and_aviation": {
+            "retail_pocket_relief_active": payload["physical_consumer_and_aviation"]["retail_pocket_relief_active"],
+            "aviation_tailwind_active": payload["physical_consumer_and_aviation"]["aviation_tailwind_active"],
+            "exact_fuel_prices_and_yoy_demand": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC",
+        },
+        "verified_statistical_arbitrage_gaps": {
+            "brent_vs_wti_spread": {
+                "reproducible_eia_15y_backtest": payload["verified_statistical_arbitrage_gaps"]["brent_vs_wti_spread"]["reproducible_eia_15y_backtest"],
+                "as_of_date": payload["verified_statistical_arbitrage_gaps"]["brent_vs_wti_spread"]["as_of_date"],
+                "regime": payload["verified_statistical_arbitrage_gaps"]["brent_vs_wti_spread"]["regime"],
+                "exact_spot_prices_and_spread": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC",
+            },
+            "rbob_gasoline_vs_wti_crack": {
+                "reproducible_eia_15y_backtest": payload["verified_statistical_arbitrage_gaps"]["rbob_gasoline_vs_wti_crack"]["reproducible_eia_15y_backtest"],
+                "as_of_date": payload["verified_statistical_arbitrage_gaps"]["rbob_gasoline_vs_wti_crack"]["as_of_date"],
+                "regime": payload["verified_statistical_arbitrage_gaps"]["rbob_gasoline_vs_wti_crack"]["regime"],
+                "exact_spot_prices_and_spread": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC",
+            },
+        },
+        "sec_edgar_form4_pulse_14d": [
+            {
+                "sector_signal": item.get("signal", "UNKNOWN"),
+                "form4_count_14d": item.get("form4_count_14d", 0),
+                "open_market_cash_buy_detected": float(item.get("open_market_buys_usd_14d", 0) or 0) >= 100000,
+                "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC",
+            }
+            for item in payload["sec_edgar_form4_pulse_14d"]
+        ],
+    }
+
+    public_teaser_doc = {
+        "integrity": {
+            "full_vault_sha256": digest,
+            "sha256": digest,
+            "algorithm": "SHA-256 (Canonical Full Vault JSON)",
+        },
+        "tier": "PUBLIC_REDACTED_TEASER",
+        "unlock": {
+            "storefront": "https://proofmarket-z9dq.onrender.com/@quantgap",
+            "mcpEndpoint": "https://proofmarket-z9dq.onrender.com/s/quantgap/mcp",
+            "x402Fulfill": "https://proofmarket-z9dq.onrender.com/api/x402/fulfill",
+            "pricingUsdc": {"singleGap": 0.05, "pack5GapsKey24h": 0.15, "pack25GapsKey24h": 0.30},
+        },
+        "telemetry": redacted_payload,
+    }
+
+    out_path = os.path.join(out_dir, "signals_latest.json")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(public_teaser_doc, f, indent=2)
+
+    print(f"\nOK! Full snapshot guardado localmente (gitignored) en: {private_path}")
+    print(f"OK! Teaser publico estrictamente redactado guardado en: {out_path}")
+    print(f"Full Vault SHA-256 Digest: {digest}")
 
 if __name__ == "__main__":
     main()
