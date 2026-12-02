@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.adamgraymon/quantgap-signals",
+  "version": "1.0.1",
+  "description": "Free U.S. EIA Cushing/oil spreads, SEC EDGAR Form 4 teaser & SHA-256 macro telemetry MCP.",
+  "websiteUrl": "https://proofmarket-z9dq.onrender.com/@quantgap",
+  "repository": {
+    "url": "https://github.com/adamgraymon/quantgap-signals",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://proofmarket-z9dq.onrender.com/s/quantgap/mcp"
+    }
+  ]
+}

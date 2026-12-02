@@ -53,6 +53,20 @@ python verify_15y_backtest.py
 python build_legal_signals.py
 ```
 
-## Commercial Store & Cryptographic Verification
+## Connect QuantGap Directly to Your AI Agent (FREE Live MCP Tool)
+
+```json
+{
+  "mcpServers": {
+    "quantgap-signals": {
+      "url": "https://proofmarket-z9dq.onrender.com/s/quantgap/mcp"
+    }
+  }
+}
+```
+Call **`get_quantgap_live_pulse_free`** with `{}` (**`0 USDC`, `< 20 ms`, `readOnlyHint: true`**) to receive live U.S. EIA Cushing storage/roof shadow, 15-year reproducible `Brent/WTI` & `RBOB/WTI` Z-Score regimes, and 14-day SEC EDGAR Form 4 signal flags with canonical `SHA-256`. Unlock exact SEC insider names/USD amounts, VLCC tanker flows, Jet Fuel, Natural Gas & BTC Cash-and-Carry APR via `buy_quantgap_physical_macro_snapshot` (`$0.05 USDC` x402).
+
+- **Official MCP Registry ID:** `io.github.adamgraymon/quantgap-signals`
+- **Free Live JSON Preview:** `GET https://proofmarket-z9dq.onrender.com/api/quantgap/pulse`
 - **Storefront (MCP + A2A + x402 USDC):** https://proofmarket-z9dq.onrender.com/@quantgap
 - **Independent Security Auditor & Notary:** [VERITAS-8183 (`Own_adam`)](https://github.com/adamgraymon/Own_adam)
