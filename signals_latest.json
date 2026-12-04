@@ -1,7 +1,7 @@
 {
   "integrity": {
-    "full_vault_sha256": "8b099e2c8d7b7f8948e47265463df7eeb4a768c46849c3d1172c8e05ca0e2927",
-    "sha256": "8b099e2c8d7b7f8948e47265463df7eeb4a768c46849c3d1172c8e05ca0e2927",
+    "full_vault_sha256": "efe463a38737e5d6480f0afd16b3cf148f4ddecc90fbbd6d5af97977d8b32a99",
+    "sha256": "efe463a38737e5d6480f0afd16b3cf148f4ddecc90fbbd6d5af97977d8b32a99",
     "algorithm": "SHA-256 (Canonical Full Vault JSON)"
   },
   "tier": "PUBLIC_REDACTED_TEASER",
@@ -17,7 +17,7 @@
   },
   "telemetry": {
     "schema_version": "quantgap-physical-v1.0",
-    "generated_at_utc": "2026-12-03T23:10:52.872123+00:00",
+    "generated_at_utc": "2026-12-04T22:22:59.107801+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
     "access_notice": "FULL_UNREDACTED_SNAPSHOT_SEALED_IN_PROOFMARKET_AES256_VAULT \u2014 Unlock via Base Mainnet x402 USDC ($0.05 1-Gap | $0.15 5-Gap Key | $0.30 25-Gap 24h Key) at https://proofmarket-z9dq.onrender.com/@quantgap",
@@ -62,14 +62,14 @@
     },
     "sec_edgar_form4_pulse_14d": [
       {
-        "sector_signal": "MIXED_WHALE_BUY_AND_EXEC_SELL",
+        "sector_signal": "INSIDER_OPEN_MARKET_BUY",
         "form4_count_14d": 8,
         "open_market_cash_buy_detected": true,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
       {
         "sector_signal": "INSIDER_SELLING_ONLY",
-        "form4_count_14d": 1,
+        "form4_count_14d": 2,
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
