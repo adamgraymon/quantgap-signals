@@ -1,0 +1,11 @@
+# QuantGap Live Out-of-Sample Commitment Log (`SHA-256`)
+
+Every daily scheduled GitHub Actions run appends the canonical `SHA-256` digest of the full unredacted snapshot
+**before** the trading horizon expires. Zero live tickers or spot prices are leaked here before expiration.
+
+- **Full Horizon-Aware Commit-Reveal Archive (expired signals revealed free):** https://proofmarket-z9dq.onrender.com/api/quantgap/hall-of-proof
+- **Verification rule:** `sha256(json.dumps(telemetry, sort_keys=True, separators=(',', ':')))`.
+
+| UTC Timestamp | Commit ID | EIA Date | Cushing Util | Brent/WTI Regime | RBOB/WTI Regime | SEC Buy Flag | Full Vault SHA-256 |
+| :--- | :--- | :--- | :---: | :--- | :--- | :---: | :--- |
+| `2026-12-09 22:19Z` | `qg-20261209-2219` | `2026-12-04` | `31.4%` | `NEUTRAL` | `NEUTRAL` | `NO` | `973eca9ffa6740f50eb87e78cd6289741cf1e94e99033f659a6fb4e9b9ae773e` |

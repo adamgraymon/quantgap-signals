@@ -37,6 +37,6 @@ jobs:
         run: |
           git config user.name "quantgap-bot[bot]"
           git config user.email "quantgap-bot@users.noreply.github.com"
-          git add signals_latest.json
-          git diff --staged --quiet || git commit -m "data(teaser): refresh redacted public teaser (full payload sealed in AES-256-GCM x402 vault)"
+          git add signals_latest.json LIVE_LOG.md
+          git diff --staged --quiet || git commit -m "data(teaser): refresh redacted public teaser and append SHA-256 commitment to LIVE_LOG.md"
           git push

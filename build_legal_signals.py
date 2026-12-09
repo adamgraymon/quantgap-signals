@@ -271,11 +271,24 @@ def main():
     brent_wti_bt  = run_pair_backtest(brent_d, "brent", wti_d, "wti", start_date="2011-01-01", window=60)
     rbob_wti_bt   = run_pair_backtest(rbob_d[["Date", "rbob_bbl"]], "rbob_bbl", wti_d, "wti", start_date="2011-01-01", window=60)
 
+    now_utc = datetime.now(timezone.utc)
+    commit_id = f"qg-{now_utc.strftime('%Y%m%d-%H%M')}"
+
     payload = {
-        "schema_version": "quantgap-physical-v1.0",
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "schema_version": "quantgap-physical-v1.1",
+        "commit_id": commit_id,
+        "generated_at_utc": now_utc.isoformat(),
         "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
         "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
+        "risk_context": {
+            "brent_wti_net_sharpe_15y": brent_wti_bt["net"]["sharpe_ratio"],
+            "brent_wti_net_max_drawdown_pct": brent_wti_bt["net"]["max_drawdown_pct"],
+            "brent_wti_net_profit_factor": brent_wti_bt["net"]["profit_factor"],
+            "rbob_wti_net_sharpe_15y": rbob_wti_bt["net"]["sharpe_ratio"],
+            "rbob_wti_net_max_drawdown_pct": rbob_wti_bt["net"]["max_drawdown_pct"],
+            "rbob_wti_net_profit_factor": rbob_wti_bt["net"]["profit_factor"],
+            "cost_assumptions": brent_wti_bt["cost_assumptions"],
+        },
         "physical_energy_and_tankers": {
             "eia_report_date": cush["Date"].iloc[-1].strftime("%Y-%m-%d"),
             "cushing_ok_stocks_mmbbl": cush_mm,
@@ -304,8 +317,14 @@ def main():
                     "total_trades": brent_wti_bt["total_trades"],
                     "win_rate_pct": brent_wti_bt["win_rate_pct"],
                     "profit_factor": brent_wti_bt["profit_factor"],
+                    "net_win_rate_pct": brent_wti_bt["net"]["win_rate_pct"],
+                    "net_profit_factor": brent_wti_bt["net"]["profit_factor"],
+                    "net_cagr_pct": brent_wti_bt["net"]["cagr_pct"],
+                    "net_sharpe_ratio": brent_wti_bt["net"]["sharpe_ratio"],
+                    "net_max_drawdown_pct": brent_wti_bt["net"]["max_drawdown_pct"],
+                    "cost_assumptions": brent_wti_bt["cost_assumptions"],
                     "avg_hold_trading_days": brent_wti_bt["avg_hold_trading_days"],
-                    "reproduce_cmd": "python verify_15y_backtest.py"
+                    "reproduce_cmd": "python verify_15y_backtest.py --format table"
                 },
                 **brent_wti_gap
             },
@@ -315,8 +334,14 @@ def main():
                     "total_trades": rbob_wti_bt["total_trades"],
                     "win_rate_pct": rbob_wti_bt["win_rate_pct"],
                     "profit_factor": rbob_wti_bt["profit_factor"],
+                    "net_win_rate_pct": rbob_wti_bt["net"]["win_rate_pct"],
+                    "net_profit_factor": rbob_wti_bt["net"]["profit_factor"],
+                    "net_cagr_pct": rbob_wti_bt["net"]["cagr_pct"],
+                    "net_sharpe_ratio": rbob_wti_bt["net"]["sharpe_ratio"],
+                    "net_max_drawdown_pct": rbob_wti_bt["net"]["max_drawdown_pct"],
+                    "cost_assumptions": rbob_wti_bt["cost_assumptions"],
                     "avg_hold_trading_days": rbob_wti_bt["avg_hold_trading_days"],
-                    "reproduce_cmd": "python verify_15y_backtest.py"
+                    "reproduce_cmd": "python verify_15y_backtest.py --format table"
                 },
                 **rbob_wti_gap
             }
@@ -369,9 +394,11 @@ def main():
     # 2. Write STRICTLY REDACTED public teaser to signals_latest.json (zero paid secrets in public GitHub)
     redacted_payload = {
         "schema_version": payload["schema_version"],
+        "commit_id": payload["commit_id"],
         "generated_at_utc": payload["generated_at_utc"],
         "data_licensing": payload["data_licensing"],
         "disclaimer": payload["disclaimer"],
+        "risk_context": payload["risk_context"],
         "access_notice": "FULL_UNREDACTED_SNAPSHOT_SEALED_IN_PROOFMARKET_AES256_VAULT — Unlock via Base Mainnet x402 USDC ($0.05 1-Gap | $0.15 5-Gap Key | $0.30 25-Gap 24h Key) at https://proofmarket-z9dq.onrender.com/@quantgap",
         "physical_energy_and_tankers": {
             "eia_report_date": payload["physical_energy_and_tankers"]["eia_report_date"],
@@ -429,8 +456,44 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(public_teaser_doc, f, indent=2)
 
+    # 3. Append tamper-evident SHA-256 commitment row to LIVE_LOG.md (out-of-sample public audit trail)
+    live_log_path = os.path.join(out_dir, "LIVE_LOG.md")
+    live_log_header = (
+        "# QuantGap Live Out-of-Sample Commitment Log (`SHA-256`)\n\n"
+        "Every daily scheduled GitHub Actions run appends the canonical `SHA-256` digest of the full unredacted snapshot\n"
+        "**before** the trading horizon expires. Zero live tickers or spot prices are leaked here before expiration.\n\n"
+        "- **Full Horizon-Aware Commit-Reveal Archive (expired signals revealed free):** "
+        "https://proofmarket-z9dq.onrender.com/api/quantgap/hall-of-proof\n"
+        "- **Verification rule:** `sha256(json.dumps(telemetry, sort_keys=True, separators=(',', ':')))`.\n\n"
+        "| UTC Timestamp | Commit ID | EIA Date | Cushing Util | Brent/WTI Regime | RBOB/WTI Regime | SEC Buy Flag | Full Vault SHA-256 |\n"
+        "| :--- | :--- | :--- | :---: | :--- | :--- | :---: | :--- |\n"
+    )
+    if not os.path.exists(live_log_path):
+        with open(live_log_path, "w", encoding="utf-8") as lf:
+            lf.write(live_log_header)
+
+    sec_buy_flag = "YES" if any(
+        float(item.get("open_market_buys_usd_14d", 0) or 0) >= 100000
+        for item in payload["sec_edgar_form4_pulse_14d"]
+    ) else "NO"
+    log_row = (
+        f"| `{now_utc.strftime('%Y-%m-%d %H:%M')}Z` "
+        f"| `{commit_id}` "
+        f"| `{payload['physical_energy_and_tankers']['eia_report_date']}` "
+        f"| `{payload['physical_energy_and_tankers']['cushing_utilization_pct']}%` "
+        f"| `{brent_wti_gap['regime']}` "
+        f"| `{rbob_wti_gap['regime']}` "
+        f"| `{sec_buy_flag}` "
+        f"| `{digest}` |\n"
+    )
+    existing_log = open(live_log_path, "r", encoding="utf-8").read()
+    if digest not in existing_log:
+        with open(live_log_path, "a", encoding="utf-8") as lf:
+            lf.write(log_row)
+
     print(f"\nOK! Full snapshot guardado localmente (gitignored) en: {private_path}")
     print(f"OK! Teaser publico estrictamente redactado guardado en: {out_path}")
+    print(f"OK! Out-of-sample SHA-256 log actualizado en: {live_log_path}")
     print(f"Full Vault SHA-256 Digest: {digest}")
 
 if __name__ == "__main__":

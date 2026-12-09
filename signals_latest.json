@@ -1,7 +1,7 @@
 {
   "integrity": {
-    "full_vault_sha256": "1d8290beb845b685a21bc5900acd5eb3066efb502780f50acb7bba9cc3478130",
-    "sha256": "1d8290beb845b685a21bc5900acd5eb3066efb502780f50acb7bba9cc3478130",
+    "full_vault_sha256": "973eca9ffa6740f50eb87e78cd6289741cf1e94e99033f659a6fb4e9b9ae773e",
+    "sha256": "973eca9ffa6740f50eb87e78cd6289741cf1e94e99033f659a6fb4e9b9ae773e",
     "algorithm": "SHA-256 (Canonical Full Vault JSON)"
   },
   "tier": "PUBLIC_REDACTED_TEASER",
@@ -16,15 +16,30 @@
     }
   },
   "telemetry": {
-    "schema_version": "quantgap-physical-v1.0",
-    "generated_at_utc": "2026-12-09T17:12:15.398490+00:00",
+    "schema_version": "quantgap-physical-v1.1",
+    "commit_id": "qg-20261209-2219",
+    "generated_at_utc": "2026-12-09T22:19:12.314437+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
+    "risk_context": {
+      "brent_wti_net_sharpe_15y": 0.78,
+      "brent_wti_net_max_drawdown_pct": -17.06,
+      "brent_wti_net_profit_factor": 4.28,
+      "rbob_wti_net_sharpe_15y": 1.02,
+      "rbob_wti_net_max_drawdown_pct": -13.69,
+      "rbob_wti_net_profit_factor": 4.73,
+      "cost_assumptions": {
+        "fee_bps_per_side": 5.0,
+        "slippage_bps_per_side": 5.0,
+        "round_trip_friction_bps": 20.0,
+        "roll_cost_annual_pct": 2.0
+      }
+    },
     "access_notice": "FULL_UNREDACTED_SNAPSHOT_SEALED_IN_PROOFMARKET_AES256_VAULT \u2014 Unlock via Base Mainnet x402 USDC ($0.05 1-Gap | $0.15 5-Gap Key | $0.30 25-Gap 24h Key) at https://proofmarket-z9dq.onrender.com/@quantgap",
     "physical_energy_and_tankers": {
-      "eia_report_date": "2026-11-27",
-      "cushing_utilization_pct": 32.1,
-      "cushing_estimated_roof_shadow_pct": 67.9,
+      "eia_report_date": "2026-12-04",
+      "cushing_utilization_pct": 31.4,
+      "cushing_estimated_roof_shadow_pct": 68.6,
       "vlcc_tankers_padd3_natgas_and_exact_barrels": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
     },
     "physical_consumer_and_aviation": {
@@ -35,27 +50,49 @@
     "verified_statistical_arbitrage_gaps": {
       "brent_vs_wti_spread": {
         "reproducible_eia_15y_backtest": {
-          "period": "2011-03-30..2026-12-01",
+          "period": "2011-03-30..2026-12-08",
           "total_trades": 96,
           "win_rate_pct": 82.3,
           "profit_factor": 5.65,
+          "net_win_rate_pct": 80.2,
+          "net_profit_factor": 4.28,
+          "net_cagr_pct": 10.0,
+          "net_sharpe_ratio": 0.78,
+          "net_max_drawdown_pct": -17.06,
+          "cost_assumptions": {
+            "fee_bps_per_side": 5.0,
+            "slippage_bps_per_side": 5.0,
+            "round_trip_friction_bps": 20.0,
+            "roll_cost_annual_pct": 2.0
+          },
           "avg_hold_trading_days": 16.7,
-          "reproduce_cmd": "python verify_15y_backtest.py"
+          "reproduce_cmd": "python verify_15y_backtest.py --format table"
         },
-        "as_of_date": "2026-12-01",
+        "as_of_date": "2026-12-08",
         "regime": "NEUTRAL",
         "exact_spot_prices_and_spread": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
       "rbob_gasoline_vs_wti_crack": {
         "reproducible_eia_15y_backtest": {
-          "period": "2011-03-30..2026-12-01",
+          "period": "2011-03-30..2026-12-08",
           "total_trades": 85,
           "win_rate_pct": 81.2,
-          "profit_factor": 5.8,
+          "profit_factor": 5.74,
+          "net_win_rate_pct": 81.2,
+          "net_profit_factor": 4.73,
+          "net_cagr_pct": 15.36,
+          "net_sharpe_ratio": 1.02,
+          "net_max_drawdown_pct": -13.69,
+          "cost_assumptions": {
+            "fee_bps_per_side": 5.0,
+            "slippage_bps_per_side": 5.0,
+            "round_trip_friction_bps": 20.0,
+            "roll_cost_annual_pct": 2.0
+          },
           "avg_hold_trading_days": 19.9,
-          "reproduce_cmd": "python verify_15y_backtest.py"
+          "reproduce_cmd": "python verify_15y_backtest.py --format table"
         },
-        "as_of_date": "2026-12-01",
+        "as_of_date": "2026-12-08",
         "regime": "NEUTRAL",
         "exact_spot_prices_and_spread": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       }
@@ -68,8 +105,8 @@
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
       {
-        "sector_signal": "NEUTRAL",
-        "form4_count_14d": 1,
+        "sector_signal": "INSIDER_SELLING_ONLY",
+        "form4_count_14d": 2,
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
