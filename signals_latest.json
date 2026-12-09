@@ -1,13 +1,23 @@
 {
   "integrity": {
-    "full_vault_sha256": "eb7875638f53063f1462e6c75e4af919127fc5bedef0141870958ffc8a80236e",
-    "sha256": "eb7875638f53063f1462e6c75e4af919127fc5bedef0141870958ffc8a80236e",
+    "full_vault_sha256": "ba8429285d4301188bc70671435a1de6f8b6ab85f58661f94b4b6c54d9b6cfbd",
+    "sha256": "ba8429285d4301188bc70671435a1de6f8b6ab85f58661f94b4b6c54d9b6cfbd",
     "algorithm": "SHA-256 (Canonical Full Vault JSON)"
   },
-  "tier": "PUBLIC_REDACTED_TEASER",
+  "tier": "PUBLIC_OPEN_CORE_REDACTED_TEASER",
+  "architecture": {
+    "model": "OPEN_CORE_VERIFIABLE_ALPHA",
+    "publicAuditSurface": [
+      "verify_15y_backtest.py",
+      "verify_snapshot.py",
+      "LIVE_LOG.md"
+    ],
+    "proprietaryAlphaVault": "AES-256-GCM encrypted ProofMarket vault (unlocked via Base Mainnet x402 USDC)"
+  },
   "unlock": {
     "storefront": "https://proofmarket-z9dq.onrender.com/@quantgap",
     "mcpEndpoint": "https://proofmarket-z9dq.onrender.com/s/quantgap/mcp",
+    "a2aEndpoint": "https://proofmarket-z9dq.onrender.com/s/quantgap/a2a",
     "x402Fulfill": "https://proofmarket-z9dq.onrender.com/api/x402/fulfill",
     "pricingUsdc": {
       "singleGap": 0.05,
@@ -16,115 +26,197 @@
     }
   },
   "telemetry": {
-    "schema_version": "quantgap-physical-v1.1",
-    "commit_id": "qg-20261209-2237",
-    "generated_at_utc": "2026-12-09T22:37:03.478310+00:00",
+    "schema_version": "quantgap-alpha-v2.0",
+    "commit_id": "qg-20261209-2339",
+    "generated_at_utc": "2026-12-09T23:39:26.576834+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
-    "risk_context": {
-      "brent_wti_net_sharpe_15y": 0.78,
-      "brent_wti_net_max_drawdown_pct": -17.06,
-      "brent_wti_net_profit_factor": 4.28,
-      "rbob_wti_net_sharpe_15y": 1.02,
-      "rbob_wti_net_max_drawdown_pct": -13.69,
-      "rbob_wti_net_profit_factor": 4.73,
-      "cost_assumptions": {
-        "fee_bps_per_side": 5.0,
-        "slippage_bps_per_side": 5.0,
-        "round_trip_friction_bps": 20.0,
-        "roll_cost_annual_pct": 2.0
-      }
+    "regime_summary": {
+      "overall_status": "NORMAL_REGIME",
+      "proprietary_alpha_tier": "NEUTRAL_REGIME",
+      "brent_wti_spread": "NEUTRAL",
+      "rbob_wti_crack": "NEUTRAL",
+      "cushing_utilization_pct": 31.4,
+      "sec_insiders": "ROUTINE_FILINGS"
     },
-    "access_notice": "FULL_UNREDACTED_SNAPSHOT_SEALED_IN_PROOFMARKET_AES256_VAULT \u2014 Unlock via Base Mainnet x402 USDC ($0.05 1-Gap | $0.15 5-Gap Key | $0.30 25-Gap 24h Key) at https://proofmarket-z9dq.onrender.com/@quantgap",
     "physical_energy_and_tankers": {
       "eia_report_date": "2026-12-04",
       "cushing_utilization_pct": 31.4,
       "cushing_estimated_roof_shadow_pct": 68.6,
       "vlcc_tankers_padd3_natgas_and_exact_barrels": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
     },
-    "physical_consumer_and_aviation": {
-      "retail_pocket_relief_active": true,
-      "aviation_tailwind_active": false,
-      "exact_fuel_prices_and_yoy_demand": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
-    },
     "verified_statistical_arbitrage_gaps": {
       "brent_vs_wti_spread": {
-        "reproducible_eia_15y_backtest": {
-          "period": "2011-03-30..2026-12-08",
-          "total_trades": 96,
-          "win_rate_pct": 82.3,
-          "profit_factor": 5.65,
-          "net_win_rate_pct": 80.2,
-          "net_profit_factor": 4.28,
-          "net_cagr_pct": 10.0,
-          "net_sharpe_ratio": 0.78,
-          "net_max_drawdown_pct": -17.06,
-          "cost_assumptions": {
-            "fee_bps_per_side": 5.0,
-            "slippage_bps_per_side": 5.0,
-            "round_trip_friction_bps": 20.0,
-            "roll_cost_annual_pct": 2.0
-          },
-          "avg_hold_trading_days": 16.7,
-          "reproduce_cmd": "python verify_15y_backtest.py --format table"
-        },
         "as_of_date": "2026-12-08",
         "regime": "NEUTRAL",
-        "exact_spot_prices_and_spread": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+        "eia_15y_backtest": {
+          "period": "2011-03-30..2026-12-08",
+          "totalTrades": 96,
+          "avgHoldTradingDays": 16.7,
+          "grossWinRatePct": 82.3,
+          "grossProfitFactor": 5.65,
+          "netWinRatePct": 80.2,
+          "netProfitFactor": 4.28,
+          "netCagrPct": 10,
+          "netSharpeRatio": 0.78,
+          "netMaxDrawdownPct": -17.06,
+          "costAssumptions": {
+            "feeBpsPerSide": 5,
+            "slippageBpsPerSide": 5,
+            "roundTripFrictionBps": 20,
+            "rollCostAnnualPct": 2
+          }
+        },
+        "exact_spot_prices_vol_gate_and_direction": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
       "rbob_gasoline_vs_wti_crack": {
-        "reproducible_eia_15y_backtest": {
-          "period": "2011-03-30..2026-12-08",
-          "total_trades": 85,
-          "win_rate_pct": 81.2,
-          "profit_factor": 5.74,
-          "net_win_rate_pct": 81.2,
-          "net_profit_factor": 4.73,
-          "net_cagr_pct": 15.36,
-          "net_sharpe_ratio": 1.02,
-          "net_max_drawdown_pct": -13.69,
-          "cost_assumptions": {
-            "fee_bps_per_side": 5.0,
-            "slippage_bps_per_side": 5.0,
-            "round_trip_friction_bps": 20.0,
-            "roll_cost_annual_pct": 2.0
-          },
-          "avg_hold_trading_days": 19.9,
-          "reproduce_cmd": "python verify_15y_backtest.py --format table"
-        },
         "as_of_date": "2026-12-08",
         "regime": "NEUTRAL",
-        "exact_spot_prices_and_spread": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+        "eia_15y_backtest": {
+          "period": "2011-03-30..2026-12-08",
+          "totalTrades": 85,
+          "avgHoldTradingDays": 19.9,
+          "grossWinRatePct": 81.2,
+          "grossProfitFactor": 5.74,
+          "netWinRatePct": 81.2,
+          "netProfitFactor": 4.73,
+          "netCagrPct": 15.36,
+          "netSharpeRatio": 1.02,
+          "netMaxDrawdownPct": -13.69,
+          "costAssumptions": {
+            "feeBpsPerSide": 5,
+            "slippageBpsPerSide": 5,
+            "roundTripFrictionBps": 20,
+            "rollCostAnnualPct": 2
+          }
+        },
+        "exact_spot_prices_vol_gate_and_direction": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       }
     },
     "sec_edgar_form4_pulse_14d": [
       {
-        "sector_signal": "INSIDER_SELLING_ONLY",
-        "form4_count_14d": 2,
+        "sector": "ENERGY",
+        "form4_count_14d": 0,
+        "signal": "NEUTRAL",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
       {
-        "sector_signal": "INSIDER_SELLING_ONLY",
-        "form4_count_14d": 2,
+        "sector": "ENERGY",
+        "form4_count_14d": 3,
+        "signal": "DISCRETIONARY_INSIDER_SELLING",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
       {
-        "sector_signal": "NEUTRAL",
+        "sector": "ENERGY",
+        "form4_count_14d": 2,
+        "signal": "SCHEDULED_10B51_SELLING_ONLY",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "ENERGY",
         "form4_count_14d": 5,
+        "signal": "DISCRETIONARY_INSIDER_SELLING",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
       {
-        "sector_signal": "INSIDER_SELLING_ONLY",
-        "form4_count_14d": 7,
+        "sector": "ENERGY",
+        "form4_count_14d": 0,
+        "signal": "NEUTRAL",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
       {
-        "sector_signal": "NEUTRAL",
-        "form4_count_14d": 8,
+        "sector": "DEFENSE",
+        "form4_count_14d": 5,
+        "signal": "NEUTRAL",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "DEFENSE",
+        "form4_count_14d": 0,
+        "signal": "NEUTRAL",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "DEFENSE",
+        "form4_count_14d": 5,
+        "signal": "NEUTRAL",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "AI_SEMIS",
+        "form4_count_14d": 2,
+        "signal": "SCHEDULED_10B51_SELLING_ONLY",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "AI_SEMIS",
+        "form4_count_14d": 0,
+        "signal": "NEUTRAL",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "AI_SEMIS",
+        "form4_count_14d": 0,
+        "signal": "NEUTRAL",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "AI_SEMIS",
+        "form4_count_14d": 2,
+        "signal": "SCHEDULED_10B51_SELLING_ONLY",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "AI_SEMIS",
+        "form4_count_14d": 5,
+        "signal": "NEUTRAL",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "RETAIL_MACRO",
+        "form4_count_14d": 5,
+        "signal": "SCHEDULED_10B51_SELLING_ONLY",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "RETAIL_MACRO",
+        "form4_count_14d": 5,
+        "signal": "NEUTRAL",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "RETAIL_MACRO",
+        "form4_count_14d": 2,
+        "signal": "DISCRETIONARY_INSIDER_SELLING",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "RETAIL_MACRO",
+        "form4_count_14d": 3,
+        "signal": "DISCRETIONARY_INSIDER_SELLING",
+        "open_market_cash_buy_detected": false,
+        "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
+      },
+      {
+        "sector": "INDUSTRIALS",
+        "form4_count_14d": 3,
+        "signal": "NEUTRAL",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       }
