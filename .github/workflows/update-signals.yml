@@ -1,8 +1,9 @@
-name: Update QuantGap Physical & Arbitrage Signals (100% Public Domain)
+name: Sync QuantGap Public Redacted Teaser & SHA-256 Commitment Log
 
 on:
   schedule:
-    # Miercoles 15:40 UTC (10:40 AM EST - 10 min despues del reporte EIA) y diario al cierre 21:30 UTC
+    # Runs 10 minutes AFTER the private alpha engine ingests into ProofMarket vault
+    # Wednesday 15:40 UTC (EIA report) + Mon-Fri 21:30 UTC (Market Close)
     - cron: '40 15 * * 3'
     - cron: '30 21 * * 1-5'
   workflow_dispatch:
@@ -11,10 +12,10 @@ permissions:
   contents: write
 
 jobs:
-  build-signals:
+  sync-public-log:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout public Open-Core repository
         uses: actions/checkout@v4
 
       - name: Set up Python 3.12
@@ -22,21 +23,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install lightweight dependencies
+      - name: Fetch Strictly Redacted Public Teaser & Append T=0 SHA-256 Commitment
         run: |
-          pip install --no-cache-dir pandas numpy xlrd
+          python sync_public_log.py
 
-      - name: Run 100% Legal Public-Domain Signal Pipeline & Push Private Vault
-        env:
-          QUANTGAP_OWNER_KEY: ${{ secrets.QUANTGAP_OWNER_KEY }}
-          PROOFMARKET_VAULT_INGEST_URL: https://proofmarket-z9dq.onrender.com/api/quantgap/vault-ingest
-        run: |
-          python build_legal_signals.py
-
-      - name: Commit redacted public teaser snapshot only (zero paid data in GitHub)
+      - name: Commit redacted public teaser and LIVE_LOG.md (zero proprietary alpha)
         run: |
           git config user.name "quantgap-bot[bot]"
           git config user.email "quantgap-bot@users.noreply.github.com"
           git add signals_latest.json LIVE_LOG.md
-          git diff --staged --quiet || git commit -m "data(teaser): refresh redacted public teaser and append SHA-256 commitment to LIVE_LOG.md"
+          git diff --staged --quiet || git commit -m "data(open-core): sync redacted public teaser and append SHA-256 commitment to LIVE_LOG.md"
           git push
