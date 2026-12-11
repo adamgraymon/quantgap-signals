@@ -52,6 +52,7 @@ from quantgap import QuantGap
 
 qg = QuantGap(api_key="pm_pass_YOUR_KEY")  # omit api_key for free pulse/radar/sample
 funding = qg.crypto_funding()              # $0.005 USDC (5,000 micro-USDC): Hyperliquid Smart Flow OI & dYdX v4
+whales = qg.hyperliquid_whales()           # $0.005 USDC (5,000 micro-USDC): 16-vault whale Long/Short bias & liquidation clusters
 alpha = qg.snapshot()                      # $0.05  USDC (50,000 micro-USDC): EIA Energy + 18-Ticker SEC Form 4 + v2.0 Composite
 assert qg.verify(alpha)["verified"]        # Recomputes canonical SHA-256 locally (zero trust required)
 ```
@@ -66,7 +67,7 @@ const quantgap = quantgapActionProvider({
   paymentSigner: async (challenge402, walletProvider) => signX402Eip3009(challenge402, walletProvider),
 });
 ```
-Includes 4 concise AgentKit actions with explicit routing: `quantgap_get_free_pulse` (`$0`), `quantgap_get_crypto_funding_micro` (`$0.005` crypto perp funding / Hyperliquid), `quantgap_get_macro_snapshot` (`$0.05` EIA energy + 18-ticker SEC Form 4), and `quantgap_verify_snapshot` (local canonical `SHA-256`).
+Includes 5 concise AgentKit actions with explicit routing: `quantgap_get_free_pulse` (`$0`), `quantgap_get_crypto_funding_micro` (`$0.005` perp funding), `quantgap_get_hyperliquid_whales_micro` (`$0.005` 16-vault whale bias & liquidations), `quantgap_get_macro_snapshot` (`$0.05` EIA energy + 18-ticker SEC Form 4), and `quantgap_verify_snapshot` (local canonical `SHA-256`).
 
 *Machine-readable `x402` Bazaar catalog (EIP-3009 `exact` + `bazaar` extension):* `GET https://proofmarket-z9dq.onrender.com/.well-known/x402-bazaar.json`
 
@@ -89,6 +90,7 @@ Why split public auditability from private alpha generation?
 | `detect_live_market_gap_alert_free` · `GET /api/quantgap/gap-radar` | **Free (`0 USDC`)** | Real-time 4-Ocean blind gap magnitudes (Crypto, Energy/CFTC, SEC Insiders, Macro Treasuries) with tickers/identities redacted prior to payment. |
 | `get_quantgap_hall_of_proof_free` · `GET /api/quantgap/hall-of-proof` | **Free (`0 USDC`)** | Horizon-aware Commit-Reveal archive: past signals sealed at `T=0` with `SHA-256` + `AES-256-GCM` and revealed free once their trading horizon expires (`24h` Crypto · `21d` SEC · `30d` Energy · `45d` Macro). |
 | `GET /api/quantgap/micro/crypto-funding` | **`$0.005 USDC`** (`5,000` micro-USDC) | Atomic real-time multi-venue Crypto Perp Funding APR divergences, Hyperliquid Smart Flow OI congestion & dYdX v4 spreads across 8 assets (`x402` EIP-3009 + `bazaar` extension). |
+| `GET /api/quantgap/micro/hyperliquid-whales` | **`$0.005 USDC`** (`5,000` micro-USDC) | Live Hyperliquid top-whale net Long/Short exposure & near-term liquidation clusters across 16 verified high-TVL vaults (`45s` cache, strict `liquidationPx: null` preservation, `x402` EIP-3009 + `bazaar`). |
 | `buy_quantgap_physical_macro_snapshot` · `POST /api/x402/fulfill` | **`$0.05 USDC`** (`50,000` micro-USDC · `$0.15` / `$0.30` `pm_pass_*`) | Full unredacted `v2.0` private-vault payload: Proprietary Multi-Ocean Composite Alpha Score (`0–100`) & position scaling, vol-gated spread signals & spot prices, 18-ticker anti-`10b5-1` C-Suite SEC Form 4 insider names/roles/USD amounts, VLCC tanker flows, Jet Fuel, NatGas, and per-exchange crypto funding APRs. |
 
 ---

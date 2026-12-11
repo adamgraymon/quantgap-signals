@@ -232,6 +232,20 @@ class QuantGap:
         hdrs = self._auth_headers(api_key=api_key, tx_hash=tx_hash, x_payment=x_payment)
         return self._request_json("GET", "/api/quantgap/micro/crypto-funding", headers=hdrs)
 
+    def hyperliquid_whales(
+        self,
+        *,
+        api_key: str | None = None,
+        tx_hash: str | None = None,
+        x_payment: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        Atomic $0.005 USDC (5,000 micro-USDC) endpoint:
+        Live Hyperliquid top-whale net Long/Short bias & near-term liquidation clusters across 16 tracked vaults (45s cache).
+        """
+        hdrs = self._auth_headers(api_key=api_key, tx_hash=tx_hash, x_payment=x_payment)
+        return self._request_json("GET", "/api/quantgap/micro/hyperliquid-whales", headers=hdrs)
+
     def snapshot(
         self,
         *,

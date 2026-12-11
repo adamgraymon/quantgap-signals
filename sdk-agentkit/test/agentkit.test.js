@@ -10,13 +10,15 @@ test("quantgapActionProvider exposes concise AgentKit actions with clear $0.005 
   assert.equal(provider.supportsNetwork({ networkId: "ethereum-mainnet" }), false);
 
   const actions = provider.getActions();
-  assert.equal(actions.length, 4);
+  assert.equal(actions.length, 5);
   for (const act of actions) {
     assert.ok(act.description.length <= 185, `Description too verbose (${act.description.length} chars): ${act.name}`);
   }
   const micro = actions.find((a) => a.name === "quantgap_get_crypto_funding_micro");
+  const whales = actions.find((a) => a.name === "quantgap_get_hyperliquid_whales_micro");
   const macro = actions.find((a) => a.name === "quantgap_get_macro_snapshot");
   assert.ok(micro.description.includes("$0.005") && micro.description.includes("Hyperliquid"));
+  assert.ok(whales.description.includes("$0.005") && whales.description.includes("liquidation"));
   assert.ok(macro.description.includes("$0.05") && macro.description.includes("EIA") && macro.description.includes("SEC Form 4"));
 });
 

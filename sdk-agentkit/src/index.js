@@ -161,6 +161,26 @@ export function quantgapActionProvider({
           },
         },
         {
+          name: "quantgap_get_hyperliquid_whales_micro",
+          description:
+            "Use for live Hyperliquid top-whale net Long/Short bias & liquidation clusters across 16 tracked vaults ($0.005 USDC / 5,000 micro-USDC).",
+          schema: {
+            type: "object",
+            properties: {
+              apiKey: { type: "string", description: "Optional pm_pass_* prepaid key." },
+              txHash: { type: "string", description: "Optional Base Mainnet USDC txHash." },
+              xPayment: { type: "string", description: "Optional base64 EIP-3009 X-PAYMENT header." },
+            },
+          },
+          invoke: async (args = {}) => {
+            const { status, data } = await requestJson("GET", "/api/quantgap/micro/hyperliquid-whales", {
+              headers: buildAuthHeaders(args),
+              walletProvider,
+            });
+            return JSON.stringify({ status, ...data });
+          },
+        },
+        {
           name: "quantgap_get_macro_snapshot",
           description:
             "Use for full U.S. EIA physical energy (VLCC, PADD3, NatGas), 18-ticker anti-10b5-1 SEC Form 4 insiders & Composite Alpha Score v2.0 ($0.05 USDC / 50,000 micro-USDC).",
