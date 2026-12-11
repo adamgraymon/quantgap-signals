@@ -1,0 +1,35 @@
+name: Publish @adamgraymon/quantgap-agentkit to npm (with Provenance)
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  test-and-publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Run AgentKit plugin tests
+        working-directory: sdk-agentkit
+        run: |
+          node --test test/agentkit.test.js
+
+      - name: Publish @adamgraymon/quantgap-agentkit to npm with Sigstore provenance
+        working-directory: sdk-agentkit
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm publish --access public --provenance

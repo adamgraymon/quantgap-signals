@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quantgap"
+name = "quantgap-sdk"
 version = "2.0.0"
 description = "Zero-dependency Python SDK for QuantGap deterministic EIA energy, 18-ticker SEC Form 4, and Hyperliquid perp funding telemetry (x402 Base USDC & pm_pass_* micro-USDC keys)."
 readme = "README.md"

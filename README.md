@@ -43,9 +43,11 @@ curl -s https://proofmarket-z9dq.onrender.com/api/quantgap/sample-unlocked | jq 
 
 Most MCP clients (`Claude Code`, `Cursor`) do not yet carry a native `x402` USDC signer. For trading bots and autonomous agents, install the zero-dependency SDKs and use either **EIP-3009 `x402` Base USDC** or a **prepaid `pm_pass_*` key** (denominated in `balanceMicroUsdc`, where `$1.00 = 1,000,000` micro-USDC — `$0.005` micro-calls deduct `5,000` and `$0.05` full snapshots deduct `50,000`):
 
-### Python SDK (`quantgap` — Zero Dependencies, Local `SHA-256` Verifier Included)
+### Python SDK (`quantgap-sdk` — Zero Dependencies, Local `SHA-256` Verifier Included)
 ```bash
-pip install git+https://github.com/adamgraymon/quantgap-signals.git
+pip install quantgap-sdk
+# or directly from GitHub:
+# pip install git+https://github.com/adamgraymon/quantgap-signals.git
 ```
 ```python
 from quantgap import QuantGap
@@ -57,9 +59,12 @@ alpha = qg.snapshot()                      # $0.05  USDC (50,000 micro-USDC): EI
 assert qg.verify(alpha)["verified"]        # Recomputes canonical SHA-256 locally (zero trust required)
 ```
 
-### Coinbase AgentKit Plugin (`sdk-agentkit` — Zero Dependencies, ESM + TypeScript)
+### Coinbase AgentKit Plugin (`@adamgraymon/quantgap-agentkit` — Zero Dependencies, ESM + TypeScript)
+```bash
+npm install @adamgraymon/quantgap-agentkit
+```
 ```js
-import { quantgapActionProvider } from "./sdk-agentkit/src/index.js";
+import { quantgapActionProvider } from "@adamgraymon/quantgap-agentkit";
 
 // Pass directly into AgentKit's `actionProviders` array (or call getActions() standalone)
 const quantgap = quantgapActionProvider({
