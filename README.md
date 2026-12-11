@@ -39,35 +39,36 @@ curl -s https://proofmarket-z9dq.onrender.com/api/quantgap/sample-unlocked | jq 
 
 ---
 
-## 10-Line Bot Integration: `x402` Base USDC or Prepaid API Key (`pm_pass_*`)
+## 3-Line SDKs: Python (`pip install`) & Coinbase AgentKit
 
-Most MCP clients (`Claude Code`, `Cursor`) do not yet carry a native `x402` USDC signer. For trading bots or scripts, **pay once on Base Mainnet (`$0.15` for 5 calls or `$0.30` for 25 calls / 24h)** and reuse the issued **`pm_pass_*` prepaid API key** with zero on-chain signing per call:
+Most MCP clients (`Claude Code`, `Cursor`) do not yet carry a native `x402` USDC signer. For trading bots and autonomous agents, install the zero-dependency SDKs and use either **EIP-3009 `x402` Base USDC** or a **prepaid `pm_pass_*` key** (denominated in `balanceMicroUsdc`, where `$1.00 = 1,000,000` micro-USDC — `$0.005` micro-calls deduct `5,000` and `$0.05` full snapshots deduct `50,000`):
 
-### Python (`urllib` — Zero Extra Dependencies)
+### Python SDK (`quantgap` — Zero Dependencies, Local `SHA-256` Verifier Included)
+```bash
+pip install git+https://github.com/adamgraymon/quantgap-signals.git
+```
 ```python
-import json, urllib.request
+from quantgap import QuantGap
 
-URL = "https://proofmarket-z9dq.onrender.com/api/x402/fulfill"
-# Option A: first call with Base Mainnet USDC txHash ($0.05 = 1 call, $0.15 = 5-call pm_pass_*, $0.30 = 25-call pm_pass_*)
-# Option B: subsequent calls with your prepaid pm_pass_* key (0 gas, <50ms)
-payload = {"handle": "quantgap", "productId": "quantgap-physical-macro-snapshot", "accessPassKey": "pm_pass_YOUR_KEY"}
-req = urllib.request.Request(URL, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
-data = json.loads(urllib.request.urlopen(req, timeout=15).read())
-print(data["deliverable"]["telemetry"]["proprietary_alpha_composite"])
+qg = QuantGap(api_key="pm_pass_YOUR_KEY")  # omit api_key for free pulse/radar/sample
+funding = qg.crypto_funding()              # $0.005 USDC (5,000 micro-USDC): Hyperliquid Smart Flow OI & dYdX v4
+alpha = qg.snapshot()                      # $0.05  USDC (50,000 micro-USDC): EIA Energy + 18-Ticker SEC Form 4 + v2.0 Composite
+assert qg.verify(alpha)["verified"]        # Recomputes canonical SHA-256 locally (zero trust required)
 ```
 
-### Node.js (`fetch` — Native Node 20+)
+### Coinbase AgentKit Plugin (`sdk-agentkit` — Zero Dependencies, ESM + TypeScript)
 ```js
-const resp = await fetch("https://proofmarket-z9dq.onrender.com/api/x402/fulfill", {
-  method: "POST",
-  headers: { "Content-Type": "application/json", "x-access-pass-key": process.env.QUANTGAP_PASS_KEY },
-  body: JSON.stringify({ handle: "quantgap", productId: "quantgap-physical-macro-snapshot" }),
-});
-const { deliverable } = await resp.json();
-console.log(deliverable.telemetry.proprietary_alpha_composite);
-```
+import { quantgapActionProvider } from "./sdk-agentkit/src/index.js";
 
-*Machine-readable `x402` Bazaar catalog (for Coinbase AgentKit / `x402` clients):* `GET https://proofmarket-z9dq.onrender.com/.well-known/x402-bazaar.json`
+// Pass directly into AgentKit's `actionProviders` array (or call getActions() standalone)
+const quantgap = quantgapActionProvider({
+  apiKey: process.env.QUANTGAP_PASS_KEY, // optional prepaid pm_pass_* key
+  paymentSigner: async (challenge402, walletProvider) => signX402Eip3009(challenge402, walletProvider),
+});
+```
+Includes 4 concise AgentKit actions with explicit routing: `quantgap_get_free_pulse` (`$0`), `quantgap_get_crypto_funding_micro` (`$0.005` crypto perp funding / Hyperliquid), `quantgap_get_macro_snapshot` (`$0.05` EIA energy + 18-ticker SEC Form 4), and `quantgap_verify_snapshot` (local canonical `SHA-256`).
+
+*Machine-readable `x402` Bazaar catalog (EIP-3009 `exact` + `bazaar` extension):* `GET https://proofmarket-z9dq.onrender.com/.well-known/x402-bazaar.json`
 
 ---
 
@@ -87,7 +88,8 @@ Why split public auditability from private alpha generation?
 | `get_quantgap_live_pulse_free` · `GET /api/quantgap/pulse` | **Free (`0 USDC`)** | Live data freshness, categorical regime flags (Cushing utilization, Brent/WTI & RBOB/WTI Z-Score regimes, proprietary alpha conviction tier, sector SEC Form 4 flags), net backtest risk context, and canonical `SHA-256`. |
 | `detect_live_market_gap_alert_free` · `GET /api/quantgap/gap-radar` | **Free (`0 USDC`)** | Real-time 4-Ocean blind gap magnitudes (Crypto, Energy/CFTC, SEC Insiders, Macro Treasuries) with tickers/identities redacted prior to payment. |
 | `get_quantgap_hall_of_proof_free` · `GET /api/quantgap/hall-of-proof` | **Free (`0 USDC`)** | Horizon-aware Commit-Reveal archive: past signals sealed at `T=0` with `SHA-256` + `AES-256-GCM` and revealed free once their trading horizon expires (`24h` Crypto · `21d` SEC · `30d` Energy · `45d` Macro). |
-| `buy_quantgap_physical_macro_snapshot` · `POST /api/x402/fulfill` | **`$0.05 USDC`** (`$0.15` 5-pack · `$0.30` 25-pack) | Full unredacted `v2.0` private-vault payload: Proprietary Multi-Ocean Composite Alpha Score (`0–100`) & position scaling, vol-gated spread signals & spot prices, 18-ticker anti-`10b5-1` C-Suite SEC Form 4 insider names/roles/USD amounts, VLCC tanker flows, Jet Fuel, NatGas, and per-exchange crypto funding APRs. |
+| `GET /api/quantgap/micro/crypto-funding` | **`$0.005 USDC`** (`5,000` micro-USDC) | Atomic real-time multi-venue Crypto Perp Funding APR divergences, Hyperliquid Smart Flow OI congestion & dYdX v4 spreads across 8 assets (`x402` EIP-3009 + `bazaar` extension). |
+| `buy_quantgap_physical_macro_snapshot` · `POST /api/x402/fulfill` | **`$0.05 USDC`** (`50,000` micro-USDC · `$0.15` / `$0.30` `pm_pass_*`) | Full unredacted `v2.0` private-vault payload: Proprietary Multi-Ocean Composite Alpha Score (`0–100`) & position scaling, vol-gated spread signals & spot prices, 18-ticker anti-`10b5-1` C-Suite SEC Form 4 insider names/roles/USD amounts, VLCC tanker flows, Jet Fuel, NatGas, and per-exchange crypto funding APRs. |
 
 ---
 

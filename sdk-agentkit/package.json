@@ -1,0 +1,38 @@
+{
+  "name": "@adamgraymon/quantgap-agentkit",
+  "version": "2.0.0",
+  "description": "Zero-dependency Coinbase AgentKit ActionProvider for QuantGap deterministic EIA energy, 18-ticker SEC Form 4 & Hyperliquid perp funding telemetry (Base Mainnet x402 USDC & pm_pass_* keys).",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/agentkit.test.js"
+  },
+  "keywords": [
+    "coinbase",
+    "agentkit",
+    "x402",
+    "base",
+    "usdc",
+    "quantgap",
+    "mcp",
+    "hyperliquid",
+    "eia"
+  ],
+  "author": "adamgraymon",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adamgraymon/quantgap-signals.git",
+    "directory": "sdk-agentkit"
+  }
+}
