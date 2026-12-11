@@ -28,10 +28,46 @@ claude mcp add --transport http quantgap-signals https://proofmarket-z9dq.onrend
 }
 ```
 
-### Inspect Live Free Telemetry via `curl` (No Wallet Needed)
+### Inspect Live Free Telemetry & Sample Unlocked `v2.0` Schema via `curl` (No Wallet Needed)
 ```bash
+# 1. Free live regime pulse (Cushing utilization, 15y net backtest, SHA-256 commitment)
 curl -s https://proofmarket-z9dq.onrender.com/api/quantgap/pulse | jq .
+
+# 2. Free 30-day historical unlocked v2.0 sample (see exact paid schema before paying $0.05)
+curl -s https://proofmarket-z9dq.onrender.com/api/quantgap/sample-unlocked | jq .
 ```
+
+---
+
+## 10-Line Bot Integration: `x402` Base USDC or Prepaid API Key (`pm_pass_*`)
+
+Most MCP clients (`Claude Code`, `Cursor`) do not yet carry a native `x402` USDC signer. For trading bots or scripts, **pay once on Base Mainnet (`$0.15` for 5 calls or `$0.30` for 25 calls / 24h)** and reuse the issued **`pm_pass_*` prepaid API key** with zero on-chain signing per call:
+
+### Python (`urllib` — Zero Extra Dependencies)
+```python
+import json, urllib.request
+
+URL = "https://proofmarket-z9dq.onrender.com/api/x402/fulfill"
+# Option A: first call with Base Mainnet USDC txHash ($0.05 = 1 call, $0.15 = 5-call pm_pass_*, $0.30 = 25-call pm_pass_*)
+# Option B: subsequent calls with your prepaid pm_pass_* key (0 gas, <50ms)
+payload = {"handle": "quantgap", "productId": "quantgap-physical-macro-snapshot", "accessPassKey": "pm_pass_YOUR_KEY"}
+req = urllib.request.Request(URL, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+data = json.loads(urllib.request.urlopen(req, timeout=15).read())
+print(data["deliverable"]["telemetry"]["proprietary_alpha_composite"])
+```
+
+### Node.js (`fetch` — Native Node 20+)
+```js
+const resp = await fetch("https://proofmarket-z9dq.onrender.com/api/x402/fulfill", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", "x-access-pass-key": process.env.QUANTGAP_PASS_KEY },
+  body: JSON.stringify({ handle: "quantgap", productId: "quantgap-physical-macro-snapshot" }),
+});
+const { deliverable } = await resp.json();
+console.log(deliverable.telemetry.proprietary_alpha_composite);
+```
+
+*Machine-readable `x402` Bazaar catalog (for Coinbase AgentKit / `x402` clients):* `GET https://proofmarket-z9dq.onrender.com/.well-known/x402-bazaar.json`
 
 ---
 
