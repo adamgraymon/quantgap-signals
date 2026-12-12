@@ -1,6 +1,8 @@
 # QuantGap Signals — Open-Core Verifiable Alpha MCP Server (Energy, SEC Form 4 & Perp Funding)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/quantgap-sdk?color=3776ab&label=PyPI%20quantgap-sdk)](https://pypi.org/project/quantgap-sdk/)
+[![npm](https://img.shields.io/npm/v/%40adamgraymon%2Fquantgap-agentkit?color=cb3837&label=npm%20%40adamgraymon%2Fquantgap-agentkit)](https://www.npmjs.com/package/@adamgraymon/quantgap-agentkit)
 [![Architecture: Open-Core Verifiable Alpha](https://img.shields.io/badge/Architecture-Open--Core_Verifiable_Alpha-10b981)](./verify_snapshot.py)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.adamgraymon%2Fquantgap--signals-38bdf8)](https://proofmarket-z9dq.onrender.com/@quantgap)
 
