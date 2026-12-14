@@ -1,7 +1,7 @@
 {
   "integrity": {
-    "full_vault_sha256": "04793bbe489efc9fa2d8d9c25cb8ed391b4a1770df88acbff4e4e13fa5df2303",
-    "sha256": "04793bbe489efc9fa2d8d9c25cb8ed391b4a1770df88acbff4e4e13fa5df2303",
+    "full_vault_sha256": "9403c0525074e1d9c806467756449a6c62c31abdd60cb631da5ace7039379393",
+    "sha256": "9403c0525074e1d9c806467756449a6c62c31abdd60cb631da5ace7039379393",
     "algorithm": "SHA-256 (Canonical Full Vault JSON)"
   },
   "tier": "PUBLIC_OPEN_CORE_REDACTED_TEASER",
@@ -27,8 +27,8 @@
   },
   "telemetry": {
     "schema_version": "quantgap-alpha-v2.0",
-    "commit_id": "qg-20261211-2231",
-    "generated_at_utc": "2026-12-11T22:31:41.066385+00:00",
+    "commit_id": "qg-20261214-2238",
+    "generated_at_utc": "2026-12-14T22:38:18.552385+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
     "regime_summary": {
