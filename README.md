@@ -6,6 +6,9 @@
 [![Architecture: Open-Core Verifiable Alpha](https://img.shields.io/badge/Architecture-Open--Core_Verifiable_Alpha-10b981)](./verify_snapshot.py)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.adamgraymon%2Fquantgap--signals-38bdf8)](https://proofmarket-z9dq.onrender.com/@quantgap)
 
+> **500,000 M2M Actions Milestone — 72h Full Access Pass (QuantGap + QuantWhile):**
+> **1.** Star this repository (⭐) · **2.** Register your project/agent in the [VERITAS Notary](https://proofmarket-z9dq.onrender.com/) (`POST /api/notary/register-500k`) to automatically mint your **72-hour trial keys** for both **QuantGap** and **QuantWhile** (Crypto BTC & ETH 7-day swing context + 3× 50% OFF renewals).
+
 Deterministic macro energy (U.S. EIA Cushing, Brent/WTI, RBOB/WTI, VLCC flows), U.S. SEC EDGAR Form 4 open-market insider XML filings, and live crypto perpetual funding telemetry served over **remote HTTP MCP** (`0` local install) with **Open-Core Verifiable Alpha**:
 - **Open & 100% Auditable (this repo):** Reproducible 15-year Gross vs. Net EIA spot baseline (`verify_15y_backtest.py`), standalone canonical `SHA-256` auditor (`verify_snapshot.py`), tamper-evident out-of-sample commitment log (`LIVE_LOG.md`), and Horizon-Aware Commit-Reveal Hall of Proof.
 - **Private & Sealed (`x402` USDC on Base Mainnet):** Proprietary Multi-Ocean Composite Alpha v2.0 scoring (`0–100`), 18-ticker anti-`10b5-1` C-Suite weighted SEC Form 4 scanner, and volatility-regime gated spread signals run inside a private engine and are sealed in ProofMarket's `AES-256-GCM` encrypted vault (`$0.05 USDC` per unlocked snapshot).
