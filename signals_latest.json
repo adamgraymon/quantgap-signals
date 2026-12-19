@@ -1,7 +1,7 @@
 {
   "integrity": {
-    "full_vault_sha256": "fdbbdf1aae4a6ebc53b1597825e479846fce45394ef159809ebbc8bce17638fa",
-    "sha256": "fdbbdf1aae4a6ebc53b1597825e479846fce45394ef159809ebbc8bce17638fa",
+    "full_vault_sha256": "19f4789afea8701607b9d9610ec775f83527ac9f4148f2f4b6bbb5d705c5c1d7",
+    "sha256": "19f4789afea8701607b9d9610ec775f83527ac9f4148f2f4b6bbb5d705c5c1d7",
     "algorithm": "SHA-256 (Canonical Full Vault JSON)"
   },
   "tier": "PUBLIC_OPEN_CORE_REDACTED_TEASER",
@@ -27,8 +27,8 @@
   },
   "telemetry": {
     "schema_version": "quantgap-alpha-v2.0",
-    "commit_id": "qg-20261218-0049",
-    "generated_at_utc": "2026-12-18T00:49:17.135510+00:00",
+    "commit_id": "qg-20261219-0042",
+    "generated_at_utc": "2026-12-19T00:42:58.085050+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
     "regime_summary": {
@@ -117,8 +117,8 @@
       },
       {
         "sector": "ENERGY",
-        "form4_count_14d": 3,
-        "signal": "DISCRETIONARY_INSIDER_SELLING",
+        "form4_count_14d": 2,
+        "signal": "NEUTRAL",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
@@ -173,8 +173,8 @@
       },
       {
         "sector": "AI_SEMIS",
-        "form4_count_14d": 0,
-        "signal": "NEUTRAL",
+        "form4_count_14d": 1,
+        "signal": "SCHEDULED_10B51_SELLING_ONLY",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
@@ -187,8 +187,8 @@
       },
       {
         "sector": "RETAIL_MACRO",
-        "form4_count_14d": 0,
-        "signal": "NEUTRAL",
+        "form4_count_14d": 2,
+        "signal": "SCHEDULED_10B51_SELLING_ONLY",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
@@ -208,7 +208,7 @@
       },
       {
         "sector": "RETAIL_MACRO",
-        "form4_count_14d": 4,
+        "form4_count_14d": 3,
         "signal": "DISCRETIONARY_INSIDER_SELLING",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
