@@ -1,7 +1,7 @@
 {
   "integrity": {
-    "full_vault_sha256": "29f56cb978d4df2bbb6313a5e31e840c7c78b56a02dc5353e7fb89573621b598",
-    "sha256": "29f56cb978d4df2bbb6313a5e31e840c7c78b56a02dc5353e7fb89573621b598",
+    "full_vault_sha256": "7b10e1879395212f13b0f087f2f6e1cf88432fc93d7d1a5ce8d612a19e9593ea",
+    "sha256": "7b10e1879395212f13b0f087f2f6e1cf88432fc93d7d1a5ce8d612a19e9593ea",
     "algorithm": "SHA-256 (Canonical Full Vault JSON)"
   },
   "tier": "PUBLIC_OPEN_CORE_REDACTED_TEASER",
@@ -27,8 +27,8 @@
   },
   "telemetry": {
     "schema_version": "quantgap-alpha-v2.0",
-    "commit_id": "qg-20261223-0129",
-    "generated_at_utc": "2026-12-23T01:29:44.737885+00:00",
+    "commit_id": "qg-20261223-2052",
+    "generated_at_utc": "2026-12-23T20:52:07.369769+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
     "regime_summary": {
@@ -36,28 +36,28 @@
       "proprietary_alpha_tier": "NEUTRAL_REGIME",
       "brent_wti_spread": "NEUTRAL",
       "rbob_wti_crack": "NEUTRAL",
-      "cushing_utilization_pct": 31.1,
+      "cushing_utilization_pct": 32.6,
       "sec_insiders": "ROUTINE_FILINGS"
     },
     "physical_energy_and_tankers": {
-      "eia_report_date": "2026-12-11",
-      "cushing_utilization_pct": 31.1,
-      "cushing_estimated_roof_shadow_pct": 68.9,
+      "eia_report_date": "2026-12-18",
+      "cushing_utilization_pct": 32.6,
+      "cushing_estimated_roof_shadow_pct": 67.4,
       "vlcc_tankers_padd3_natgas_and_exact_barrels": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
     },
     "verified_statistical_arbitrage_gaps": {
       "brent_vs_wti_spread": {
-        "as_of_date": "2026-12-15",
+        "as_of_date": "2026-12-22",
         "regime": "NEUTRAL",
         "eia_15y_backtest": {
-          "period": "2011-03-30..2026-12-15",
+          "period": "2011-03-30..2026-12-22",
           "totalTrades": 96,
           "avgHoldTradingDays": 16.7,
           "grossWinRatePct": 82.3,
           "grossProfitFactor": 5.65,
           "netWinRatePct": 80.2,
           "netProfitFactor": 4.28,
-          "netCagrPct": 9.99,
+          "netCagrPct": 9.97,
           "netSharpeRatio": 0.78,
           "netMaxDrawdownPct": -17.06,
           "costAssumptions": {
@@ -70,17 +70,17 @@
         "exact_spot_prices_vol_gate_and_direction": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
       "rbob_gasoline_vs_wti_crack": {
-        "as_of_date": "2026-12-15",
+        "as_of_date": "2026-12-22",
         "regime": "NEUTRAL",
         "eia_15y_backtest": {
-          "period": "2011-03-30..2026-12-15",
+          "period": "2011-03-30..2026-12-22",
           "totalTrades": 85,
           "avgHoldTradingDays": 19.9,
           "grossWinRatePct": 81.2,
           "grossProfitFactor": 5.74,
           "netWinRatePct": 81.2,
           "netProfitFactor": 4.73,
-          "netCagrPct": 15.34,
+          "netCagrPct": 15.32,
           "netSharpeRatio": 1.02,
           "netMaxDrawdownPct": -13.69,
           "costAssumptions": {
