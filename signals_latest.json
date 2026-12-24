@@ -1,7 +1,7 @@
 {
   "integrity": {
-    "full_vault_sha256": "7b10e1879395212f13b0f087f2f6e1cf88432fc93d7d1a5ce8d612a19e9593ea",
-    "sha256": "7b10e1879395212f13b0f087f2f6e1cf88432fc93d7d1a5ce8d612a19e9593ea",
+    "full_vault_sha256": "653a038ab7208c5d6092a97bec9e01ad1f1ca9f58b957ef8e91e50847f308843",
+    "sha256": "653a038ab7208c5d6092a97bec9e01ad1f1ca9f58b957ef8e91e50847f308843",
     "algorithm": "SHA-256 (Canonical Full Vault JSON)"
   },
   "tier": "PUBLIC_OPEN_CORE_REDACTED_TEASER",
@@ -27,8 +27,8 @@
   },
   "telemetry": {
     "schema_version": "quantgap-alpha-v2.0",
-    "commit_id": "qg-20261223-2052",
-    "generated_at_utc": "2026-12-23T20:52:07.369769+00:00",
+    "commit_id": "qg-20261224-0135",
+    "generated_at_utc": "2026-12-24T01:35:28.020940+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
     "regime_summary": {
@@ -145,7 +145,7 @@
       },
       {
         "sector": "DEFENSE",
-        "form4_count_14d": 5,
+        "form4_count_14d": 0,
         "signal": "NEUTRAL",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
@@ -166,8 +166,8 @@
       },
       {
         "sector": "AI_SEMIS",
-        "form4_count_14d": 4,
-        "signal": "SCHEDULED_10B51_SELLING_ONLY",
+        "form4_count_14d": 5,
+        "signal": "DISCRETIONARY_INSIDER_SELLING",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
@@ -194,7 +194,7 @@
       },
       {
         "sector": "RETAIL_MACRO",
-        "form4_count_14d": 4,
+        "form4_count_14d": 5,
         "signal": "DISCRETIONARY_INSIDER_SELLING",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
