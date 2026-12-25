@@ -25,3 +25,4 @@ Every daily scheduled GitHub Actions run appends the canonical `SHA-256` digest 
 | `2026-12-23 01:29Z` | `qg-20261223-0129` | `2026-12-11` | `31.1%` | `NEUTRAL` | `NEUTRAL` | `NO` | `29f56cb978d4df2bbb6313a5e31e840c7c78b56a02dc5353e7fb89573621b598` |
 | `2026-12-23 20:52Z` | `qg-20261223-2052` | `2026-12-18` | `32.6%` | `NEUTRAL` | `NEUTRAL` | `NO` | `7b10e1879395212f13b0f087f2f6e1cf88432fc93d7d1a5ce8d612a19e9593ea` |
 | `2026-12-24 01:35Z` | `qg-20261224-0135` | `2026-12-18` | `32.6%` | `NEUTRAL` | `NEUTRAL` | `NO` | `653a038ab7208c5d6092a97bec9e01ad1f1ca9f58b957ef8e91e50847f308843` |
+| `2026-12-25 01:28Z` | `qg-20261225-0128` | `2026-12-18` | `32.6%` | `NEUTRAL` | `NEUTRAL` | `NO` | `f744701516d999ea38f681fb7fe4bd569d3a6fb73ea64fd6e588a02a702f5fc2` |
