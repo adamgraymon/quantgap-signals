@@ -1,7 +1,7 @@
 {
   "integrity": {
-    "full_vault_sha256": "b2c012ca4aaf545d9ab55ab228accf796864ee02b1e5c0bbf0e0f4898b1ece62",
-    "sha256": "b2c012ca4aaf545d9ab55ab228accf796864ee02b1e5c0bbf0e0f4898b1ece62",
+    "full_vault_sha256": "1cea21b81273b6a08e37fcd9589c89d8005606bfed74f72070b9cbe655c7bad4",
+    "sha256": "1cea21b81273b6a08e37fcd9589c89d8005606bfed74f72070b9cbe655c7bad4",
     "algorithm": "SHA-256 (Canonical Full Vault JSON)"
   },
   "tier": "PUBLIC_OPEN_CORE_REDACTED_TEASER",
@@ -27,8 +27,8 @@
   },
   "telemetry": {
     "schema_version": "quantgap-alpha-v2.0",
-    "commit_id": "qg-20261229-0347",
-    "generated_at_utc": "2026-12-29T03:47:19.118970+00:00",
+    "commit_id": "qg-20261230-0157",
+    "generated_at_utc": "2026-12-30T01:57:44.569752+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
     "regime_summary": {
@@ -159,8 +159,8 @@
       },
       {
         "sector": "AI_SEMIS",
-        "form4_count_14d": 4,
-        "signal": "DISCRETIONARY_INSIDER_SELLING",
+        "form4_count_14d": 2,
+        "signal": "SCHEDULED_10B51_SELLING_ONLY",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
@@ -180,7 +180,7 @@
       },
       {
         "sector": "AI_SEMIS",
-        "form4_count_14d": 2,
+        "form4_count_14d": 0,
         "signal": "NEUTRAL",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
