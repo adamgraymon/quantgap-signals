@@ -1,7 +1,7 @@
 {
   "integrity": {
-    "full_vault_sha256": "7606e6bd5924ca092bf2390c4e974d7007e4338edc39ddcae7cfa7fb3bd22866",
-    "sha256": "7606e6bd5924ca092bf2390c4e974d7007e4338edc39ddcae7cfa7fb3bd22866",
+    "full_vault_sha256": "e3ec142d9f095388b62ef47c573edb5d6711a618faf9b0d0642a98d0bacc192e",
+    "sha256": "e3ec142d9f095388b62ef47c573edb5d6711a618faf9b0d0642a98d0bacc192e",
     "algorithm": "SHA-256 (Canonical Full Vault JSON)"
   },
   "tier": "PUBLIC_OPEN_CORE_REDACTED_TEASER",
@@ -27,8 +27,8 @@
   },
   "telemetry": {
     "schema_version": "quantgap-alpha-v2.0",
-    "commit_id": "qg-20261230-2136",
-    "generated_at_utc": "2026-12-30T21:36:44.020288+00:00",
+    "commit_id": "qg-20261231-0146",
+    "generated_at_utc": "2026-12-31T01:46:31.100665+00:00",
     "data_licensing": "100% Commercial-Safe Public Domain (U.S. EIA + U.S. SEC EDGAR + Public Crypto Feeds)",
     "disclaimer": "Deterministic statistical & physical telemetry for quantitative research. Not personalized investment advice.",
     "regime_summary": {
@@ -117,7 +117,7 @@
       },
       {
         "sector": "ENERGY",
-        "form4_count_14d": 2,
+        "form4_count_14d": 0,
         "signal": "NEUTRAL",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
@@ -152,8 +152,8 @@
       },
       {
         "sector": "AI_SEMIS",
-        "form4_count_14d": 3,
-        "signal": "SCHEDULED_10B51_SELLING_ONLY",
+        "form4_count_14d": 2,
+        "signal": "NEUTRAL",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
       },
@@ -194,7 +194,7 @@
       },
       {
         "sector": "RETAIL_MACRO",
-        "form4_count_14d": 5,
+        "form4_count_14d": 3,
         "signal": "DISCRETIONARY_INSIDER_SELLING",
         "open_market_cash_buy_detected": false,
         "ticker_insider_names_and_exact_usd": "LOCKED_IN_ENCRYPTED_X402_VAULT_0.05_USDC"
